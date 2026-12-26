@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מי סודה במזרק: שיווי משקל כימי, חוק הנרי ועקרון לה שטלייה</title>
+  <style>
+    /* ===== DESIGN TOKENS & RESET ===== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --red-acid: #e11d48;
+      --orange-mid: #f97316;
+      --yellow-neut: #eab308;
+      --green-eq: #16a34a;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Heebo', 'Rubik', 'Segoe UI', Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-style: normal;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    /* ===== HERO HEADER ===== */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+      color: #cbd5e1;
+      max-width: 860px;
+    }
+
+    /* ===== MAIN YOUTUBE BANNER ===== */
+    .yt-banner {
+      background: #ffffff;
+      border: 2px solid #fecdd3;
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .yt-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .yt-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1 1 320px;
+    }
+
+    .yt-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: #dc2626;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+    }
+
+    .yt-info h2 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .yt-info p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .yt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-yt {
+      background: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(220, 38, 38, 0.25);
+    }
+
+    .btn-yt:hover {
+      background: #b91c1c;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .materials-bar {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .materials-title {
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mat-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .video-drawer {
+      display: none;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .video-drawer.open {
+      display: block;
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+    }
+
+    .video-aspect iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* ===== MAIN 2-COLUMN WORKSPACE (RTL: first child = right column) ===== */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(340px, 470px) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== RIGHT COLUMN: SYRINGE + CONTROL GLASSES ===== */
+    .lab-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px 10px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef2f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .seal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #e11d48;
+    }
+
+    .lab-bench {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 88px 1fr 88px;
+      align-items: end;
+      gap: 6px;
+    }
+
+    @media (max-width: 460px) {
+      .lab-bench {
+        grid-template-columns: 74px 1fr 74px;
+      }
+    }
+
+    .control-glass {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 16px;
+    }
+
+    .glass-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 6px;
+      line-height: 1.25;
+    }
+
+    .glass-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .syringe-canvas-wrap {
+      width: 100%;
+      height: 390px;
+      position: relative;
+      touch-action: none;
+    }
+
+    #syringeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    #syringeCanvas.dragging {
+      cursor: grabbing;
+    }
+
+    .drag-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Live numeric readout pills */
+    .readouts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .readout-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .readout-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .readout-value {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* Slider & Shake Button */
+    .slider-group {
+      margin-bottom: 12px;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
+    }
+
+    .shake-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .shake-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .shake-btn:active {
+      transform: scale(0.98);
+    }
+
+    .preset-buttons {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .btn-preset {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .btn-preset:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .btn-preset.active {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .switch-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #cbd5e1;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .switch-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    .switch input:checked + .switch-slider {
+      background-color: var(--primary);
+    }
+
+    .switch input:checked + .switch-slider:before {
+      transform: translateX(20px);
+    }
+
+    .particle-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ===== LEFT COLUMN: KID-FRIENDLY pH/COLOR, EQUILIBRIUM, RATES & GRAPH ===== */
+    .left-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Kid-Friendly Color & pH Scale */
+    .ph-scale-wrapper {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .ph-live-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ph-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s ease;
+    }
+
+    .ph-bar-container {
+      position: relative;
+      padding-top: 26px;
+      margin-bottom: 10px;
+    }
+
+    .ph-gradient-bar {
+      height: 22px;
+      border-radius: 999px;
+      background: linear-gradient(to left, #e11d48 0%, #f97316 50%, #eab308 100%);
+      border: 2px solid #ffffff;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .ph-pointer {
+      position: absolute;
+      top: 0;
+      transform: translateX(50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: right 0.1s linear;
+      pointer-events: none;
+    }
+
+    .ph-pointer-tag {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .ph-pointer-tri {
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid #0f172a;
+    }
+
+    .ph-labels-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-size: 0.76rem;
+    }
+
+    .ph-label-col strong {
+      display: block;
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+
+    .ph-label-col span {
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.3;
+    }
+
+    .kid-status-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .simple-info-details {
+      margin-top: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .simple-info-details summary {
+      cursor: pointer;
+      font-weight: 800;
+      color: var(--primary-dark);
+      list-style: none;
+    }
+
+    .simple-info-details p {
+      margin-top: 8px;
+      line-height: 1.55;
+    }
+
+    /* Interactive Color-Linked Equilibrium Box */
+    .eq-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 12px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .eq-sides-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      direction: ltr; /* Keep chemical equation strictly left-to-right */
+    }
+
+    .eq-side-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      min-width: 170px;
+    }
+
+    .eq-side-left {
+      background: #fefce8;
+      border-color: #fde047;
+    }
+
+    .eq-side-right {
+      background: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    .eq-chem-main {
+      font-size: clamp(1rem, 1.7vw, 1.25rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .eq-chem-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      direction: rtl;
+    }
+
+    .eq-side-left .eq-chem-sub { color: #854d0e; }
+    .eq-side-right .eq-chem-sub { color: #9f1239; }
+
+    .eq-arrow-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 58px;
+    }
+
+    .eq-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 44px;
+      border-radius: 999px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      transition: all 0.22s ease;
+    }
+
+    .eq-arrow.balanced {
+      background: #eef2ff;
+      color: #4338ca;
+      border: 2px solid #c7d2fe;
+    }
+
+    .eq-arrow.shift-left {
+      background: #eab308;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(234, 179, 8, 0.65);
+      animation: pulseLeft 0.65s infinite alternate;
+    }
+
+    .eq-arrow.shift-right {
+      background: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(225, 29, 72, 0.65);
+      animation: pulseRight 0.65s infinite alternate;
+    }
+
+    @keyframes pulseLeft {
+      from { transform: translateX(3px) scale(1); }
+      to { transform: translateX(-5px) scale(1.12); }
+    }
+
+    @keyframes pulseRight {
+      from { transform: translateX(-3px) scale(1); }
+      to { transform: translateX(5px) scale(1.12); }
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-top: 14px;
+      transition: all 0.25s ease;
+    }
+
+    .status-badge.balanced {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .status-badge.shift-left {
+      background: #fefce8;
+      color: #854d0e;
+      border: 1px solid #fde047;
+    }
+
+    .status-badge.shift-right {
+      background: #fff1f2;
+      color: #9f1239;
+      border: 1px solid #fda4af;
+    }
+
+    /* Rates & Concentrations */
+    .rates-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .rates-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rate-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 520px) {
+      .rate-row {
+        grid-template-columns: 140px 1fr 38px;
+        font-size: 0.76rem;
+      }
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .rates-takeaway {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .conc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .conc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .conc-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .conc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .conc-val {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .chart-container {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chart-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      height: 205px;
+      position: relative;
+    }
+
+    #chartCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ===== 3 STEP-BY-STEP CARDS ===== */
+    .section-heading {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .stages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: var(--shadow-md);
+    }
+
+    .stage-card.active-stage {
+      border-color: var(--primary);
+      background: #f8fbff;
+    }
+
+    .stage-visual {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .stage-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .stage-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .stage-cta {
+      margin-top: auto;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* ===== PEDAGOGICAL POE & DeFT SECTION ===== */
+    .poe-section {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .poe-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .poe-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .poe-step {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .poe-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .tag-p { background: #fef3c7; color: #92400e; }
+    .tag-o { background: #dbeafe; color: #1e40af; }
+    .tag-e { background: #dcfce7; color: #166534; }
+
+    .poe-step h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .poe-step p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== BOTTOM YOUTUBE VIDEOS GRID ===== */
+    .videos-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .videos-intro {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      max-width: 900px;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .videos-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .videos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .video-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.14s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      border-color: #f87171;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .video-card.featured {
+      background: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    .video-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .yt-mini-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .video-card-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .video-card-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .video-card-link {
+      margin-top: auto;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== HERO HEADER ===== -->
+    <header class="hero">
+      <div class="hero-badge">מעבדה אינטראקטיבית • שיווי משקל כימי</div>
+      <h1>מי סודה במזרק: שיווי משקל כימי, חוק הנרי ועקרון לה שטלייה</h1>
+      <p class="subtitle">
+        משכו את הבוכנה במזרק האטום וראו כיצד ירידת הלחץ משחררת גז
+        <span class="ltr">CO₂</span>
+        מהמים, משנה את החומציות והופכת את הנוזל מאדום לצהוב — ואז דחפו חזרה כדי להחזיר את הצבע האדום!
+      </p>
+    </header>
+
+    <!-- ===== FEATURED REAL EXPERIMENT BANNER ===== -->
+    <section class="yt-banner" aria-label="סרטון הניסוי האמיתי">
+      <div class="yt-banner-top">
+        <div class="yt-info">
+          <div class="yt-icon-box" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </div>
+          <div>
+            <h2>צפו בניסוי האמיתי: <span class="ltr">Henry's Law - Simple demonstration</span> (Idan Radae)</h2>
+            <p>ניסוי אמיתי במערכת אטומה: הצבע משתנה מאדום לצהוב במשיכת הבוכנה, וחוזר לאדום בדחיסה חזרה!</p>
+          </div>
+        </div>
+        <div class="yt-actions">
+          <a
+            href="https://www.youtube.com/watch?v=gUfhvbnBWs0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-yt"
+          >
+            ▶ צפייה ביוטיוב
+          </a>
+          <button type="button" id="toggleVideoBtn" class="btn btn-outline">
+            הצג סרטון כאן בדף
+          </button>
+        </div>
+      </div>
+
+      <div id="videoDrawer" class="video-drawer" aria-hidden="true">
+        <div class="video-aspect">
+          <iframe
+            id="ytIframe"
+            title="Henry's Law - Simple demonstration"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+
+      <div class="materials-bar">
+        <span class="materials-title">חומרים וציוד בניסוי המקורי:</span>
+        <span class="mat-pill">מזרק פלסטיק בנפח <span class="ltr">20 mL</span></span>
+        <span class="mat-pill">כ-<span class="ltr">2 mL</span> מי סודה (מים מוגזים)</span>
+        <span class="mat-pill">פקק גומי לאיטום</span>
+        <span class="mat-pill">מסמר כמעצור</span>
+        <span class="mat-pill">אינדיקטור מתיל אדום (<span class="ltr">Methyl Red</span>)</span>
+        <span class="mat-pill">שתי כוסות ביקורת (סודה ומי ברז)</span>
+      </div>
+    </section>
+
+    <!-- ===== MAIN 2-COLUMN INTERACTIVE WORKSPACE ===== -->
+    <main class="workspace">
+      <!-- RIGHT COLUMN (RTL): SYRINGE + 2 CONTROL GLASSES -->
+      <section class="card" aria-label="מעבדת המזרק האינטראקטיבית">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. מזרק אטום (<span class="ltr">20 mL</span>) וכוסות ביקורת</h2>
+            <p class="card-subtitle">השוו את צבע הנוזל במזרק לשתי כוסות הביקורת — בדיוק כמו בסרטון</p>
+          </div>
+        </div>
+
+        <div class="lab-stage">
+          <div class="seal-badge">
+            <span class="seal-dot"></span>
+            פקק גומי אוטם — מערכת סגורה ואטומה!
+          </div>
+
+          <div class="lab-bench">
+            <!-- Control Glass 1: Soda (Red) -->
+            <div class="control-glass" aria-label="כוס ביקורת סודה">
+              <svg width="64" height="82" viewBox="0 0 64 82" aria-hidden="true">
+                <path d="M10 8 L15 74 Q16 78 20 78 L44 78 Q48 78 49 74 L54 8 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2"/>
+                <path d="M13 30 L16 73 Q17 76 20 76 L44 76 Q47 76 48 73 L51 30 Z" fill="#e11d48"/>
+                <ellipse cx="32" cy="30" rx="19" ry="3.2" fill="#fb7185" opacity="0.7"/>
+                <circle cx="24" cy="52" r="2" fill="#ffffff" opacity="0.65"/>
+                <circle cx="38" cy="44" r="1.7" fill="#ffffff" opacity="0.65"/>
+                <circle cx="32" cy="62" r="2.2" fill="#ffffff" opacity="0.65"/>
+              </svg>
+              <div class="glass-title">סודה (ביקורת)</div>
+              <div class="glass-sub">אדום • חומצי<br><span class="ltr">pH &lt; 4.4</span></div>
+            </div>
+
+            <!-- Interactive 20 mL Syringe Canvas -->
+            <div class="syringe-canvas-wrap">
+              <canvas id="syringeCanvas" aria-label="סימולציית מזרק 20 מיליליטר עם מי סודה"></canvas>
+            </div>
+
+            <!-- Control Glass 2: Tap Water (Yellow) -->
+            <div class="control-glass" aria-label="כוס ביקורת מי ברז">
+              <svg width="64" height="82" viewBox="0 0 64 82" aria-hidden="true">
+                <path d="M10 8 L15 74 Q16 78 20 78 L44 78 Q48 78 49 74 L54 8 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2"/>
+                <path d="M13 30 L16 73 Q17 76 20 76 L44 76 Q47 76 48 73 L51 30 Z" fill="#eab308"/>
+                <ellipse cx="32" cy="30" rx="19" ry="3.2" fill="#fef08a" opacity="0.75"/>
+              </svg>
+              <div class="glass-title">מי ברז (ביקורת)</div>
+              <div class="glass-sub">צהוב • קרוב לניטרלי<br><span class="ltr">pH &gt; 6.2</span></div>
+            </div>
+          </div>
+
+          <p class="drag-hint">↕ גררו את ידית הבוכנה למעלה ולמטה (בעכבר או באצבע)</p>
+        </div>
+
+        <!-- Live Numeric Readouts -->
+        <div class="readouts-grid">
+          <div class="readout-box">
+            <span class="readout-label">נפח נוזל (קבוע):</span>
+            <span class="readout-value"><span class="ltr">2 mL</span></span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">נפח חלל הגז:</span>
+            <span class="readout-value" id="gasVolVal"><span class="ltr">0.0 mL</span></span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">נפח כולל במזרק:</span>
+            <span class="readout-value" id="totalVolVal"><span class="ltr">2.0 mL</span></span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-label">לחץ פנימי משוער:</span>
+            <span class="readout-value" id="pressureVal"><span class="ltr">1.20 atm</span></span>
+          </div>
+        </div>
+
+        <!-- Range Slider -->
+        <div class="slider-group">
+          <div class="slider-labels">
+            <span>דחיסה (<span class="ltr">2 mL</span>)</span>
+            <span>נפח כולל במזרק</span>
+            <span>תת-לחץ (<span class="ltr">20 mL</span>)</span>
+          </div>
+          <input type="range" id="plungerSlider" min="2" max="20" step="0.2" value="2" aria-label="נפח כולל במזרק מ-2 עד 20 מיליליטר" />
+        </div>
+
+        <!-- Shake Button -->
+        <button type="button" id="shakeBtn" class="shake-btn">
+          🫧 נער את המזרק! (מאיץ את ההגעה לשיווי משקל)
+        </button>
+
+        <!-- 3 Quick Preset Buttons -->
+        <div class="preset-buttons">
+          <button type="button" class="btn-preset active" id="presetBtn1" data-vol="2">
+            <span>1. מצב התחלתי (<span class="ltr">2 mL</span> • אדום)</span>
+            <span>🔴</span>
+          </button>
+          <button type="button" class="btn-preset" id="presetBtn2" data-vol="20">
+            <span>2. משיכת הבוכנה (<span class="ltr">20 mL</span> • צהוב + מסמר מעצור)</span>
+            <span>🟡</span>
+          </button>
+          <button type="button" class="btn-preset" id="presetBtn3" data-vol="2-back">
+            <span>3. דחיסה חזרה (<span class="ltr">2 mL</span> • שוב אדום!)</span>
+            <span>🔴</span>
+          </button>
+        </div>
+
+        <!-- Micro Particles Toggle -->
+        <div class="toggle-row">
+          <label for="particlesToggle" style="cursor:pointer;">הצג חלקיקים מוגדלים (רמה מיקרוסקופית)</label>
+          <label class="switch">
+            <input type="checkbox" id="particlesToggle" checked />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="particle-legend">
+          <span class="legend-item"><span class="legend-dot" style="background:#334155;"></span><span class="ltr">CO₂(g)</span> גז חופשי</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#64748b;"></span><span class="ltr">CO₂ / H₂CO₃</span> מומס</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#e11d48;"></span><span class="ltr">H⁺</span> (חומצה)</span>
+        </div>
+      </section>
+
+      <!-- LEFT COLUMN (RTL): COLOR/pH SCALE, EQUILIBRIUM, RATES, CONCENTRATIONS & GRAPH -->
+      <div class="left-stack">
+        <!-- A) KID-FRIENDLY COLOR & pH SCALE -->
+        <section class="card" aria-label="מד צבע ו-pH">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. איך רואים את השינוי בעיניים? — מד צבע ו-<span class="ltr">pH</span></h2>
+              <p class="card-subtitle">אינדיקטור מתיל אדום (<span class="ltr">Methyl Red</span>) משנה צבע לפי רמת החומציות</p>
+            </div>
+          </div>
+
+          <div class="ph-scale-wrapper">
+            <div class="ph-live-top">
+              <div class="ph-badge-pill" id="phLiveBadge" style="background:#e11d48;">
+                <span id="liveColorLabel">אדום (חומצי)</span>
+                <span>•</span>
+                <span class="ltr" id="livePhLabel">pH = 4.0</span>
+              </div>
+              <span style="font-size:0.82rem; font-weight:700; color:var(--text-muted);">
+                ככל שיש יותר <span class="ltr">H⁺</span> ← יותר חומצי ← אדום יותר
+              </span>
+            </div>
+
+            <div class="ph-bar-container">
+              <div class="ph-pointer" id="phPointer" style="right: 8%;">
+                <span class="ph-pointer-tag" id="phPointerTag">כאן אנחנו</span>
+                <span class="ph-pointer-tri"></span>
+              </div>
+              <div class="ph-gradient-bar"></div>
+            </div>
+
+            <div class="ph-labels-row">
+              <div class="ph-label-col">
+                <strong style="color:#be123c;">אדום — חומצי יותר (<span class="ltr">pH &lt; 4.4</span>)</strong>
+                <span>הרבה גז <span class="ltr">CO₂</span> בתוך המים — כמו סודה תוססת</span>
+              </div>
+              <div class="ph-label-col">
+                <strong style="color:#c2410c;">כתום — מעבר (<span class="ltr">pH 4.4–6.2</span>)</strong>
+                <span>חלק מהגז יצא וחלק עדיין נשאר במים</span>
+              </div>
+              <div class="ph-label-col">
+                <strong style="color:#a16207;">צהוב — פחות חומצי (<span class="ltr">pH &gt; 6.2</span>)</strong>
+                <span>הגז ברח למעלה — המים כמו מי ברז!</span>
+              </div>
+            </div>
+
+            <div class="kid-status-box" id="kidStatusMsg">
+              מצב התחלתי: המזרק סגור ב-<span class="ltr">2 mL</span>, הגז <span class="ltr">CO₂</span> מומס במים ויוצר חומצה — לכן הנוזל אדום כמו סודה!
+            </div>
+
+            <details class="simple-info-details">
+              <summary>💡 מה זה אינדיקטור ומה זה <span class="ltr">pH</span>? (הסבר פשוט לכולם)</summary>
+              <p>
+                אינדיקטור מתיל אדום הוא כמו "בלש צבעים" שמגלה לנו אם המים חומציים או לא. כשגז הפחמן הדו-חמצני נמצא בתוך המים, הוא הופך אותם לחומציים יותר (<span class="ltr">pH</span> נמוך) והבלש צובע אותם באדום; כשהגז בורח החוצה, החומצה נעלמת (<span class="ltr">pH</span> עולה) והצבע הופך לצהוב!
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <!-- B) INTERACTIVE COLOR-LINKED EQUILIBRIUM BOX -->
+        <section class="card" aria-label="משוואת שיווי המשקל">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">3. לאן נוטה שיווי המשקל הכימי?</h2>
+              <p class="card-subtitle">החץ המרכזי מראה בזמן אמת איזו תגובה מהירה יותר</p>
+            </div>
+          </div>
+
+          <div class="eq-box">
+            <div class="eq-sides-row">
+              <!-- Left side: Gas + Water (Yellow / Higher pH) -->
+              <div class="eq-side-card eq-side-left">
+                <div class="eq-chem-main"><span class="ltr">CO₂(g) + H₂O(l)</span></div>
+                <div class="eq-chem-sub">גז חופשי + מים (צהוב • <span class="ltr">pH</span> גבוה יותר)</div>
+              </div>
+
+              <!-- Animated Dynamic Arrow -->
+              <div class="eq-arrow-wrap">
+                <span class="eq-arrow balanced" id="eqArrow" aria-live="polite">⇌</span>
+              </div>
+
+              <!-- Right side: Carbonic Acid + H+ (Red / Lower pH) -->
+              <div class="eq-side-card eq-side-right">
+                <div class="eq-chem-main"><span class="ltr">H₂CO₃(aq) ⇌ H⁺(aq) + HCO₃⁻(aq)</span></div>
+                <div class="eq-chem-sub">חומצה פחמתית ויוני <span class="ltr">H⁺</span> (אדום • <span class="ltr">pH</span> נמוך יותר)</div>
+              </div>
+            </div>
+
+            <div class="status-badge balanced" id="eqStatusBadge">
+              שיווי משקל דינמי! התגובה לא נעצרה — קצב ההמסה שווה לקצב הבריחה
+            </div>
+          </div>
+
+          <!-- Reaction Rates Meter -->
+          <div class="rates-box">
+            <div class="rates-title">
+              <span>השוואת קצבי התגובות (ישירה מול הפוכה)</span>
+              <span id="ratesCompareText" style="color: var(--green-eq);">קצב ישירה = קצב הפוכה</span>
+            </div>
+            <div class="rate-row">
+              <span>קצב המסת <span class="ltr">CO₂</span> (ישירה, ימינה →)</span>
+              <div class="bar-track">
+                <div class="bar-fill" id="barVfwd" style="width: 50%; background: #e11d48;"></div>
+              </div>
+              <span id="valVfwd">50</span>
+            </div>
+            <div class="rate-row">
+              <span>קצב בריחת <span class="ltr">CO₂</span> (הפוכה, שמאלה ←)</span>
+              <div class="bar-track">
+                <div class="bar-fill" id="barVrev" style="width: 50%; background: #eab308;"></div>
+              </div>
+              <span id="valVrev">50</span>
+            </div>
+            <div class="rates-takeaway">
+              בשיווי משקל: הקצבים שווים (ולא אפס!), והריכוזים קבועים (ולא בהכרח שווים).
+            </div>
+          </div>
+        </section>
+
+        <!-- C) LIVE CONCENTRATIONS & REAL-TIME GRAPH -->
+        <section class="card" aria-label="ריכוזים וגרף בזמן אמת">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">4. ריכוזים יחסיים וגרף בזמן אמת</h2>
+              <p class="card-subtitle">עקבו אחרי השינוי בעת משיכה ודחיסה, ואחרי ההתייצבות בקו אופקי בשיווי משקל</p>
+            </div>
+          </div>
+
+          <div class="conc-grid">
+            <div class="conc-item">
+              <div class="conc-top">
+                <span style="color:#334155;"><span class="ltr">CO₂(g)</span> בחלל המזרק</span>
+                <span class="conc-val" id="concCo2gVal">נמוך</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="concCo2gBar" style="width: 15%; background: #334155;"></div>
+              </div>
+            </div>
+
+            <div class="conc-item">
+              <div class="conc-top">
+                <span style="color:#c2410c;"><span class="ltr">CO₂(aq) / H₂CO₃</span> במים</span>
+                <span class="conc-val" id="concH2co3Val">גבוה</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="concH2co3Bar" style="width: 88%; background: #f97316;"></div>
+              </div>
+            </div>
+
+            <div class="conc-item">
+              <div class="conc-top">
+                <span style="color:#be123c;"><span class="ltr">H⁺(aq)</span> (קובע את הצבע)</span>
+                <span class="conc-val" id="concHVal">גבוה</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="concHBar" style="width: 88%; background: #e11d48;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-header">
+              <span class="chart-title">גרף שינוי לאורך הזמן</span>
+              <div class="particle-legend" style="margin-top:0;">
+                <span class="legend-item"><span class="legend-dot" style="background:#334155;"></span><span class="ltr">[CO₂(g)]</span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:#e11d48;"></span><span class="ltr">[H⁺(aq)]</span></span>
+                <span class="legend-item"><span class="legend-dot" style="background:#eab308;"></span><span class="ltr">pH</span></span>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="chartCanvas" aria-label="גרף בזמן אמת של ריכוזים ו-pH"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== 3 ILLUSTRATED STEP-BY-STEP EXPLANATION CARDS ===== -->
+    <section aria-label="מה קורה בכל שלב של הניסוי">
+      <h2 class="section-heading">מה קורה בכל שלב של הניסוי? (לחצו על כרטיסייה להפעלה בסימולציה)</h2>
+      <div class="stages-grid">
+        <!-- Step 1 -->
+        <article class="stage-card active-stage" data-vol="2" tabindex="0">
+          <div class="stage-visual">
+            <svg width="54" height="86" viewBox="0 0 54 86" aria-hidden="true">
+              <rect x="20" y="72" width="14" height="10" rx="3" fill="#334155"/>
+              <rect x="13" y="18" width="28" height="54" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <rect x="15" y="56" width="24" height="14" fill="#e11d48"/>
+              <rect x="15" y="50" width="24" height="6" fill="#1e293b"/>
+              <rect x="24" y="10" width="6" height="40" fill="#cbd5e1"/>
+              <rect x="15" y="5" width="24" height="6" rx="2" fill="#2563eb"/>
+            </svg>
+            <div>
+              <h3>שלב 1 — מצב התחלתי (<span class="ltr">2 mL</span> סודה במזרק אטום)</h3>
+            </div>
+          </div>
+          <p>
+            במזרק יש רק כ-<span class="ltr">2 mL</span> מי סודה ללא חלל ריק מעליהם. הגז
+            <span class="ltr">CO₂</span> מומס במים ומגיב איתם ליצירת חומצה פחמתית
+            (<span class="ltr">H₂CO₃</span>) ויוני <span class="ltr">H⁺</span>.
+            לכן הסביבה חומצית (<span class="ltr">pH &lt; 4.4</span>) ואינדיקטור מתיל אדום צבוע באדום בוהק.
+          </p>
+          <span class="stage-cta">הצג שלב זה בסימולציה ←</span>
+        </article>
+
+        <!-- Step 2 -->
+        <article class="stage-card" data-vol="20" tabindex="0">
+          <div class="stage-visual">
+            <svg width="54" height="86" viewBox="0 0 54 86" aria-hidden="true">
+              <rect x="20" y="72" width="14" height="10" rx="3" fill="#334155"/>
+              <rect x="13" y="18" width="28" height="54" rx="3" fill="#eff6ff" stroke="#64748b" stroke-width="2"/>
+              <rect x="15" y="56" width="24" height="14" fill="#eab308"/>
+              <circle cx="22" cy="48" r="2" fill="#64748b"/>
+              <circle cx="32" cy="36" r="2.2" fill="#64748b"/>
+              <circle cx="25" cy="28" r="1.8" fill="#64748b"/>
+              <rect x="15" y="19" width="24" height="5" fill="#1e293b"/>
+              <rect x="24" y="8" width="6" height="11" fill="#cbd5e1"/>
+              <rect x="15" y="3" width="24" height="5" rx="2" fill="#2563eb"/>
+              <line x1="8" y1="15" x2="46" y2="15" stroke="#dc2626" stroke-width="2.5"/>
+            </svg>
+            <div>
+              <h3>שלב 2 — משיכת הבוכנה ל-<span class="ltr">20 mL</span> (ירידת לחץ / תת-לחץ)</h3>
+            </div>
+          </div>
+          <p>
+            משיכת הבוכנה (וקיבועה בעזרת מסמר מעצור) מגדילה את הנפח ומורידה את הלחץ. לפי חוק הנרי ועקרון לה שטלייה, גז
+            <span class="ltr">CO₂</span> בורח מהמים לחלל הריק, שיווי המשקל נוטה שמאלה, ריכוז יוני
+            <span class="ltr">H⁺</span> יורד, ה-<span class="ltr">pH</span> עולה מעל <span class="ltr">6.2</span> והנוזל הופך לצהוב!
+          </p>
+          <span class="stage-cta">הצג שלב זה בסימולציה ←</span>
+        </article>
+
+        <!-- Step 3 -->
+        <article class="stage-card" data-vol="2-back" tabindex="0">
+          <div class="stage-visual">
+            <svg width="54" height="86" viewBox="0 0 54 86" aria-hidden="true">
+              <rect x="20" y="72" width="14" height="10" rx="3" fill="#334155"/>
+              <rect x="13" y="18" width="28" height="54" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+              <rect x="15" y="56" width="24" height="14" fill="#e11d48"/>
+              <rect x="15" y="50" width="24" height="6" fill="#1e293b"/>
+              <rect x="24" y="10" width="6" height="40" fill="#cbd5e1"/>
+              <rect x="15" y="5" width="24" height="6" rx="2" fill="#2563eb"/>
+              <path d="M46 22 L46 42 M42 37 L46 42 L50 37" stroke="#e11d48" stroke-width="2.2" fill="none"/>
+            </svg>
+            <div>
+              <h3>שלב 3 — דחיסת הבוכנה חזרה ל-<span class="ltr">2 mL</span> (עליית לחץ)</h3>
+            </div>
+          </div>
+          <p>
+            מאחר שהמזרק אטום, אף מולקולת גז לא ברחה החוצה! דחיסת הבוכנה חזרה מעלה את הלחץ ומחזירה את ה-<span class="ltr">CO₂</span> לתוך המים. שיווי המשקל נוטה ימינה, נוצרים שוב יוני
+            <span class="ltr">H⁺</span>, ה-<span class="ltr">pH</span> יורד מתחת ל-<span class="ltr">4.4</span> והצבע האדום חוזר — הוכחה שהתגובה הפיכה!
+          </p>
+          <span class="stage-cta">הצג שלב זה בסימולציה ←</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== PEDAGOGICAL BOX (POE & DeFT) ===== -->
+    <section class="poe-section" aria-label="פעילות הוראה בגישת POE ומודל DeFT">
+      <h2 class="section-heading" style="margin-bottom:4px;">🎓 פעילות הוראה בכיתה בגישת <span class="ltr">POE</span> ומודל <span class="ltr">DeFT</span></h2>
+      <p style="font-size:0.88rem; color:var(--text-muted);">
+        שימוש בניבוי-תצפית-הסבר ובריבוי ייצוגים מקושרים ליצירת קונפליקט קוגניטיבי ושינוי מושגי
+      </p>
+      <div class="poe-steps">
+        <div class="poe-step">
+          <span class="poe-tag tag-p">ניבוי (<span class="ltr">Predict</span>)</span>
+          <h4>חשיפת תפיסות חלופיות</h4>
+          <p>
+            שאלו את התלמידים: מה יקרה לצבע הסודה האדומה במזרק האטום אם רק נמשוך את הבוכנה החוצה בלי להוסיף שום חומר חדש? ומה יקרה כשנדחוף אותה חזרה? רוב התלמידים ינבאו שהצבע לא ישתנה.
+          </p>
+        </div>
+        <div class="poe-step">
+          <span class="poe-tag tag-o">תצפית (<span class="ltr">Observe</span>)</span>
+          <h4>יצירת קונפליקט קוגניטיבי</h4>
+          <p>
+            צפו בסרטון הניסוי (או הדגימו בכיתה ובסימולציה): בועות <span class="ltr">CO₂</span> משתחררות והצבע הופך מאדום לצהוב, ובדחיסה חזרה — שוב לאדום!
+          </p>
+        </div>
+        <div class="poe-step">
+          <span class="poe-tag tag-e">הסבר (<span class="ltr">Explain</span>) ומודל <span class="ltr">DeFT</span></span>
+          <h4>קישור בין ייצוגים מרובים</h4>
+          <p>
+            קשרו בין המודל החלקיקי, מד הצבע וה-<span class="ltr">pH</span>, משוואת שיווי המשקל והגרף בזמן אמת — וכך מפריכים את התפיסות השגויות ש"שיווי משקל פירושו שהתגובה נעצרה" וש"אי אפשר לשנות חומציות בלי להוסיף חומר".
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOTTOM SECTION: MORE REAL YOUTUBE DEMONSTRATIONS ===== -->
+    <section class="videos-section" aria-label="עוד ניסויים אמיתיים ביוטיוב">
+      <h2 class="section-heading" style="margin-bottom:6px;">עוד ניסויים אמיתיים מרחבי העולם — כך מלמדים שיווי משקל!</h2>
+      <p class="videos-intro">
+        זהו אינו טריק חד-פעמי אלא אחת ההדגמות המפורסמות והאהובות ביותר בהוראת הכימיה בבתי ספר ובאוניברסיטאות ברחבי העולם להמחשת שיווי משקל דינמי, חוק הנרי ועקרון לה שטלייה. הנה קישורים ישירים להדגמות נוספות:
+      </p>
+
+      <div class="videos-grid">
+        <a href="https://www.youtube.com/watch?v=gUfhvbnBWs0" target="_blank" rel="noopener noreferrer" class="video-card featured">
+          <div class="video-card-top">
+            <span class="yt-mini-badge">הניסוי הראשי ▶</span>
+            <span style="font-size:0.75rem; font-weight:700; color:#9f1239;">מתיל אדום</span>
+          </div>
+          <div class="video-card-title"><span class="ltr">Henry's Law - Simple demonstration (Idan Radae)</span></div>
+          <div class="video-card-desc">
+            מזרק <span class="ltr">20 mL</span>, <span class="ltr">2 mL</span> סודה ומתיל אדום (אדום ↔ צהוב ↔ אדום) מול שתי כוסות ביקורת.
+          </div>
+          <span class="video-card-link">פתיחה ביוטיוב ↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=hVIAZa8P0S4" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="video-card-top">
+            <span class="yt-mini-badge">YouTube ▶</span>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">אינדיקטור אוניברסלי</span>
+          </div>
+          <div class="video-card-title"><span class="ltr">Equilibria involving aqueous carbon dioxide (Morag Easson — Royal Society of Chemistry)</span></div>
+          <div class="video-card-desc">
+            הדגמה מפורטת עם אינדיקטור אוניברסלי במזרק גדול: שינוי מאדום לצהוב ובחזרה לכיוון אדום בדחיסה.
+          </div>
+          <span class="video-card-link">פתיחה ביוטיוב ↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=1GwpZuBJOYQ" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="video-card-top">
+            <span class="yt-mini-badge">YouTube ▶</span>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">ברומוקרזול ירוק</span>
+          </div>
+          <div class="video-card-title"><span class="ltr">Le Chatelier and Pressure Changes using carbonated water (Linda Hanson)</span></div>
+          <div class="video-card-desc">
+            הדגמה ברורה של הופעת בועות פחמן דו-חמצני בירידת לחץ והיעלמותן המלאה בדחיסה חזרה.
+          </div>
+          <span class="video-card-link">פתיחה ביוטיוב ↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=ZBKfSko_Erk" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="video-card-top">
+            <span class="yt-mini-badge">YouTube ▶</span>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">מזרק עם ברז אטימה</span>
+          </div>
+          <div class="video-card-title"><span class="ltr">Chemistry Unit 3: Demonstration of equilibrium in a syringe (QEST Inc)</span></div>
+          <div class="video-card-desc">
+            הדגמת מעבדה עם ברז אטימה על המזרק וכתוביות הסבר, במחזורי משיכה ודחיסה חוזרים.
+          </div>
+          <span class="video-card-link">פתיחה ביוטיוב ↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=CD_fyGBEqII" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="video-card-top">
+            <span class="yt-mini-badge">YouTube ▶</span>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">ברומוקרזול ירוק</span>
+          </div>
+          <div class="video-card-title"><span class="ltr">Bromcresol Green in seltzer water showing Le Chatelier's Principle (McCoy)</span></div>
+          <div class="video-card-desc">
+            הדגמת שינוי צבע מצהוב לירוק עם ברומוקרזול ירוק כאשר הלחץ במזרק יורד.
+          </div>
+          <span class="video-card-link">פתיחה ביוטיוב ↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=olGWXDUWPf4" target="_blank" rel="noopener noreferrer" class="video-card">
+          <div class="video-card-top">
+            <span class="yt-mini-badge">YouTube ▶</span>
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);">הדגמה הדרגתית</span>
+          </div>
+          <div class="video-card-title"><span class="ltr">Le Chatelier's principle Part 1 Equilibria (moopictube)</span></div>
+          <div class="video-card-desc">
+            הדגמה הדרגתית של הוצאת פחמן דו-חמצני ממי סודה ומעקב אחר שינוי הצבע של האינדיקטור.
+          </div>
+          <span class="video-card-link">פתיחה ביוטיוב ↗</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ===== 1. DOM REFERENCES ===== */
+      const syringeCanvas = document.getElementById('syringeCanvas');
+      const sCtx = syringeCanvas.getContext('2d');
+      const chartCanvas = document.getElementById('chartCanvas');
+      const cCtx = chartCanvas.getContext('2d');
+
+      const plungerSlider = document.getElementById('plungerSlider');
+      const shakeBtn = document.getElementById('shakeBtn');
+      const particlesToggle = document.getElementById('particlesToggle');
+
+      const gasVolVal = document.getElementById('gasVolVal');
+      const totalVolVal = document.getElementById('totalVolVal');
+      const pressureVal = document.getElementById('pressureVal');
+
+      const phLiveBadge = document.getElementById('phLiveBadge');
+      const liveColorLabel = document.getElementById('liveColorLabel');
+      const livePhLabel = document.getElementById('livePhLabel');
+      const phPointer = document.getElementById('phPointer');
+      const kidStatusMsg = document.getElementById('kidStatusMsg');
+
+      const eqArrow = document.getElementById('eqArrow');
+      const eqStatusBadge = document.getElementById('eqStatusBadge');
+      const ratesCompareText = document.getElementById('ratesCompareText');
+      const barVfwd = document.getElementById('barVfwd');
+      const barVrev = document.getElementById('barVrev');
+      const valVfwd = document.getElementById('valVfwd');
+      const valVrev = document.getElementById('valVrev');
+
+      const concCo2gVal = document.getElementById('concCo2gVal');
+      const concCo2gBar = document.getElementById('concCo2gBar');
+      const concH2co3Val = document.getElementById('concH2co3Val');
+      const concH2co3Bar = document.getElementById('concH2co3Bar');
+      const concHVal = document.getElementById('concHVal');
+      const concHBar = document.getElementById('concHBar');
+
+      const toggleVideoBtn = document.getElementById('toggleVideoBtn');
+      const videoDrawer = document.getElementById('videoDrawer');
+      const ytIframe = document.getElementById('ytIframe');
+
+      const presetButtons = document.querySelectorAll('.btn-preset');
+      const stageCards = document.querySelectorAll('.stage-card');
+
+      /* ===== 2. SIMULATION STATE ===== */
+      // pull: 0 => 2 mL total (0 mL gas, 1.20 atm), 1 => 20 mL total (18 mL gas, 0.15 atm)
+      const state = {
+        targetPull: 0,
+        currentPull: 0,
+        eqState: 0,           // chemical equilibrium state (0..1), lags behind currentPull
+        showParticles: true,
+        shakeTimer: 0,        // > 0 when shaking animation is active
+        isDragging: false,
+        dragStartY: 0,
+        dragStartPull: 0,
+        lastTime: performance.now(),
+        bubbles: [],
+        dissolving: [],
+        particlesGas: [],
+        particlesLiq: [],
+        history: [],
+        historyTimer: 0
+      };
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function initParticles() {
+        state.particlesGas = [];
+        state.particlesLiq = [];
+        for (let i = 0; i < 38; i++) {
+          state.particlesGas.push({
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5
+          });
+        }
+        for (let i = 0; i < 32; i++) {
+          state.particlesLiq.push({
+            type: i < 16 ? 'h' : 'co2',
+            x: Math.random(),
+            y: Math.random(),
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35
+          });
+        }
+      }
+
+      function initHistory() {
+        state.history = [];
+        for (let i = 0; i < 130; i++) {
+          state.history.push({ co2g: 0.12, h: 0.88, phNorm: 0.15 });
+        }
+      }
+
+      /* ===== 3. METHYL RED COLOR INTERPOLATION ===== */
+      // eq = 0 -> Red (#e11d48, pH 4.0)
+      // eq = 0.5 -> Orange (#f97316, pH 5.25)
+      // eq = 1.0 -> Yellow (#eab308, pH 6.5)
+      function getMethylRedColor(eq) {
+        let r, g, b;
+        if (eq <= 0.5) {
+          const t = eq / 0.5;
+          r = Math.round(lerp(225, 249, t));
+          g = Math.round(lerp(29, 115, t));
+          b = Math.round(lerp(72, 22, t));
+        } else {
+          const t = (eq - 0.5) / 0.5;
+          r = Math.round(lerp(249, 234, t));
+          g = Math.round(lerp(115, 179, t));
+          b = Math.round(lerp(22, 8, t));
+        }
+        return `rgb(${r}, ${g}, ${b})`;
+      }
+
+      function getColorLabelHe(eq) {
+        if (eq < 0.3) return 'אדום (חומצי)';
+        if (eq < 0.7) return 'כתום (מעבר)';
+        return 'צהוב (פחות חומצי)';
+      }
+
+      function getLevelWordHe(norm) {
+        if (norm < 0.33) return 'נמוך';
+        if (norm < 0.67) return 'בינוני';
+        return 'גבוה';
+      }
+
+      /* ===== 4. RESPONSIVE CANVAS SIZING ===== */
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        const sRect = syringeCanvas.parentElement.getBoundingClientRect();
+        syringeCanvas.width = Math.max(140, Math.floor(sRect.width * dpr));
+        syringeCanvas.height = Math.max(200, Math.floor(sRect.height * dpr));
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const cRect = chartCanvas.parentElement.getBoundingClientRect();
+        chartCanvas.width = Math.max(200, Math.floor(cRect.width * dpr));
+        chartCanvas.height = Math.max(150, Math.floor(cRect.height * dpr));
+        cCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      /* ===== 5. PHYSICS & CHEMISTRY UPDATE ===== */
+      function updateSimulation(dt) {
+        if (state.shakeTimer > 0) {
+          state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+        }
+
+        const pullSpeed = state.isDragging ? 16 : 6.0;
+        state.currentPull += (state.targetPull - state.currentPull) * Math.min(1, dt * pullSpeed);
+
+        // Shaking accelerates equilibration visibly
+        const relaxRate = state.shakeTimer > 0 ? 4.8 : 1.5;
+        state.eqState += (state.currentPull - state.eqState) * Math.min(1, dt * relaxRate);
+
+        const delta = state.currentPull - state.eqState;
+
+        // Rising CO2 bubbles when pulling out (shift LEFT)
+        if (delta > 0.015 && Math.random() < Math.min(0.9, delta * 4.0)) {
+          state.bubbles.push({
+            x: 0.12 + Math.random() * 0.76,
+            y: 0.2 + Math.random() * 0.75,
+            r: 1.8 + Math.random() * 2.8,
+            vy: 0.8 + Math.random() * 0.7
+          });
+        }
+
+        // Dissolving CO2 dots when pushing in (shift RIGHT)
+        if (delta < -0.015 && Math.random() < Math.min(0.9, Math.abs(delta) * 4.0)) {
+          state.dissolving.push({
+            x: 0.12 + Math.random() * 0.76,
+            y: 0.05 + Math.random() * 0.85,
+            r: 2.0 + Math.random() * 1.8,
+            vy: 0.8 + Math.random() * 0.6
+          });
+        }
+
+        for (let i = state.bubbles.length - 1; i >= 0; i--) {
+          const b = state.bubbles[i];
+          b.y -= b.vy * dt;
+          if (b.y < 0) state.bubbles.splice(i, 1);
+        }
+
+        for (let i = state.dissolving.length - 1; i >= 0; i--) {
+          const d = state.dissolving[i];
+          d.y += d.vy * dt;
+          if (d.y > 1) state.dissolving.splice(i, 1);
+        }
+
+        // Animate particles
+        const speedBoost = state.shakeTimer > 0 ? 2.4 : 1.0;
+        for (const p of state.particlesGas) {
+          p.x += p.vx * dt * speedBoost;
+          p.y += p.vy * dt * speedBoost;
+          if (p.x < 0.06) { p.x = 0.06; p.vx *= -1; }
+          if (p.x > 0.94) { p.x = 0.94; p.vx *= -1; }
+          if (p.y < 0.06) { p.y = 0.06; p.vy *= -1; }
+          if (p.y > 0.94) { p.y = 0.94; p.vy *= -1; }
+        }
+        for (const p of state.particlesLiq) {
+          p.x += p.vx * dt * speedBoost;
+          p.y += p.vy * dt * speedBoost;
+          if (p.x < 0.06) { p.x = 0.06; p.vx *= -1; }
+          if (p.x > 0.94) { p.x = 0.94; p.vx *= -1; }
+          if (p.y < 0.12) { p.y = 0.12; p.vy *= -1; }
+          if (p.y > 0.88) { p.y = 0.88; p.vy *= -1; }
+        }
+
+        // Rolling graph history
+        state.historyTimer += dt;
+        if (state.historyTimer >= 0.05) {
+          state.historyTimer = 0;
+          const co2gNorm = lerp(0.12, 0.90, state.eqState);
+          const hNorm = lerp(0.88, 0.12, state.eqState);
+          const phNorm = lerp(0.15, 0.88, state.eqState);
+          state.history.push({ co2g: co2gNorm, h: hNorm, phNorm: phNorm });
+          if (state.history.length > 140) state.history.shift();
+        }
+
+        updateDOM(delta);
+      }
+
+      /* ===== 6. UPDATE DOM READOUTS ===== */
+      function updateDOM(delta) {
+        const totalVol = lerp(2.0, 20.0, state.currentPull);
+        const gasVol = Math.max(0, totalVol - 2.0);
+        const pressure = lerp(1.20, 0.15, state.currentPull);
+        const ph = lerp(4.0, 6.5, state.eqState);
+        const colorStr = getMethylRedColor(state.eqState);
+
+        totalVolVal.innerHTML = `<span class="ltr">${totalVol.toFixed(1)} mL</span>`;
+        gasVolVal.innerHTML = `<span class="ltr">${gasVol.toFixed(1)} mL</span>`;
+        pressureVal.innerHTML = `<span class="ltr">${pressure.toFixed(2)} atm</span>`;
+
+        // Kid-friendly pH & color badge
+        phLiveBadge.style.backgroundColor = colorStr;
+        phLiveBadge.style.color = state.eqState > 0.65 ? '#0f172a' : '#ffffff';
+        liveColorLabel.textContent = getColorLabelHe(state.eqState);
+        livePhLabel.textContent = `pH = ${ph.toFixed(1)}`;
+
+        // Pointer position along RTL gradient bar (right 6% = red, right 94% = yellow)
+        const rightPct = lerp(6, 94, state.eqState);
+        phPointer.style.right = rightPct.toFixed(1) + '%';
+
+        // Dynamic equilibrium arrow & kid-friendly status
+        const thresh = 0.015;
+        if (delta > thresh) {
+          eqArrow.textContent = '←';
+          eqArrow.className = 'eq-arrow shift-left';
+          eqStatusBadge.className = 'status-badge shift-left';
+          eqStatusBadge.innerHTML = 'שיווי המשקל נוטה שמאלה (יציאת גז <span class="ltr">CO₂</span> ← ירידה בחומציות)';
+          kidStatusMsg.innerHTML = 'משכתם את הבוכנה! הגז בורח לחלל הריק למעלה, יש פחות חומצה במים — לכן הצבע הופך לצהוב!';
+        } else if (delta < -thresh) {
+          eqArrow.textContent = '→';
+          eqArrow.className = 'eq-arrow shift-right';
+          eqStatusBadge.className = 'status-badge shift-right';
+          eqStatusBadge.innerHTML = 'שיווי המשקל נוטה ימינה (המסת גז <span class="ltr">CO₂</span> ← עלייה בחומציות)';
+          kidStatusMsg.innerHTML = 'דחפתם את הבוכנה חזרה! הגז נדחס בחזרה לתוך המים, החומצה חוזרת — לכן הצבע חוזר לאדום!';
+        } else {
+          eqArrow.textContent = '⇌';
+          eqArrow.className = 'eq-arrow balanced';
+          eqStatusBadge.className = 'status-badge balanced';
+          eqStatusBadge.textContent = 'שיווי משקל דינמי! התגובה לא נעצרה — קצב ההמסה שווה לקצב הבריחה';
+          if (state.eqState < 0.3) {
+            kidStatusMsg.innerHTML = 'מצב דחוס (כמו סודה): הרבה גז <span class="ltr">CO₂</span> מומס במים, יש הרבה חומצה והצבע אדום בוהק!';
+          } else if (state.eqState > 0.7) {
+            kidStatusMsg.innerHTML = 'מצב תת-לחץ (כמו מי ברז): רוב הגז <span class="ltr">CO₂</span> יצא לחלל הריק, המים כמעט לא חומציים והצבע צהוב!';
+          } else {
+            kidStatusMsg.innerHTML = 'מצב ביניים: חלק מהגז <span class="ltr">CO₂</span> יצא וחלק נשאר במים — לכן הצבע כתום!';
+          }
+        }
+
+        // Reaction rates meter
+        const baseRate = lerp(54, 34, state.eqState);
+        const shiftMag = Math.min(44, Math.abs(delta) * 140);
+        let vFwd = baseRate;
+        let vRev = baseRate;
+        if (delta > thresh) {
+          vRev = Math.min(98, baseRate + shiftMag);
+          vFwd = Math.max(12, baseRate - shiftMag * 0.45);
+          ratesCompareText.textContent = 'קצב הפוכה > קצב ישירה';
+          ratesCompareText.style.color = '#a16207';
+        } else if (delta < -thresh) {
+          vFwd = Math.min(98, baseRate + shiftMag);
+          vRev = Math.max(12, baseRate - shiftMag * 0.45);
+          ratesCompareText.textContent = 'קצב ישירה > קצב הפוכה';
+          ratesCompareText.style.color = '#be123c';
+        } else {
+          ratesCompareText.textContent = 'קצב ישירה = קצב הפוכה (גדול מאפס!)';
+          ratesCompareText.style.color = '#16a34a';
+        }
+
+        barVfwd.style.width = Math.round(vFwd) + '%';
+        barVrev.style.width = Math.round(vRev) + '%';
+        valVfwd.textContent = Math.round(vFwd);
+        valVrev.textContent = Math.round(vRev);
+
+        // Relative concentrations
+        const co2gNorm = lerp(0.12, 0.90, state.eqState);
+        const h2co3Norm = lerp(0.88, 0.16, state.eqState);
+        const hNorm = lerp(0.88, 0.12, state.eqState);
+
+        concCo2gBar.style.width = Math.round(co2gNorm * 100) + '%';
+        concCo2gVal.textContent = getLevelWordHe(co2gNorm);
+
+        concH2co3Bar.style.width = Math.round(h2co3Norm * 100) + '%';
+        concH2co3Val.textContent = getLevelWordHe(h2co3Norm);
+
+        concHBar.style.width = Math.round(hNorm * 100) + '%';
+        concHVal.textContent = getLevelWordHe(hNorm);
+      }
+
+      /* ===== 7. DRAW 20 mL SYRINGE (NOZZLE DOWN, SEALED WITH RUBBER CORK) ===== */
+      function drawSyringe() {
+        const w = syringeCanvas.clientWidth;
+        const h = syringeCanvas.clientHeight;
+        sCtx.clearRect(0, 0, w, h);
+
+        sCtx.save();
+        // Gentle shake offset when Shake button is pressed
+        if (state.shakeTimer > 0) {
+          const sx = Math.sin(performance.now() * 0.055) * 6 * (state.shakeTimer / 0.9);
+          sCtx.translate(sx, 0);
+        }
+
+        const cx = w / 2;
+        const barrelW = Math.min(92, w * 0.48);
+        const barrelX = cx - barrelW / 2;
+        const barrelBottom = h - 42;
+        const barrelH = 210; // represents 0 to 20 mL
+        const barrelTop = barrelBottom - barrelH;
+
+        // 2 mL constant liquid height = 10% of 20 mL barrel, boosted slightly visually (~34px) so color & particles are super clear
+        const liqH = 38;
+        const liqTop = barrelBottom - liqH;
+
+        // Plunger bottom moves from liqTop (at 2 mL, pull=0) up to barrelTop + 10 (at 20 mL, pull=1)
+        const maxGasH = barrelH - liqH - 12;
+        const gasH = lerp(2, maxGasH, state.currentPull);
+        const pistonBottom = liqTop - gasH;
+        const pistonH = 16;
+        const pistonTop = pistonBottom - pistonH;
+
+        // 1. Bottom nozzle & rubber cork stopper
+        sCtx.fillStyle = '#e2e8f0';
+        sCtx.strokeStyle = '#64748b';
+        sCtx.lineWidth = 1.8;
+        sCtx.fillRect(cx - 8, barrelBottom, 16, 12);
+        sCtx.strokeRect(cx - 8, barrelBottom, 16, 12);
+
+        // Rubber cork stopper sealing bottom
+        sCtx.fillStyle = '#334155';
+        sCtx.beginPath();
+        sCtx.roundRect(cx - 14, barrelBottom + 10, 28, 18, 4);
+        sCtx.fill();
+        sCtx.fillStyle = '#e11d48';
+        sCtx.fillRect(cx - 14, barrelBottom + 14, 28, 3);
+
+        // 2. Barrel background
+        sCtx.fillStyle = '#ffffff';
+        sCtx.beginPath();
+        sCtx.roundRect(barrelX, barrelTop, barrelW, barrelH, 5);
+        sCtx.fill();
+
+        // 3. Gas headspace (between pistonBottom and liqTop)
+        if (gasH > 2) {
+          sCtx.fillStyle = 'rgba(226, 232, 240, 0.45)';
+          sCtx.fillRect(barrelX + 2, pistonBottom, barrelW - 4, gasH);
+        }
+
+        // 4. Constant 2 mL liquid at bottom
+        const liqColor = getMethylRedColor(state.eqState);
+        sCtx.fillStyle = liqColor;
+        sCtx.fillRect(barrelX + 2, liqTop, barrelW - 4, liqH - 2);
+
+        // Meniscus highlight
+        sCtx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        sCtx.fillRect(barrelX + 2, liqTop, barrelW - 4, 3);
+
+        // 5. Microscopic particles (if enabled)
+        if (state.showParticles) {
+          // Gas CO2 particles in headspace
+          if (gasH > 12) {
+            const gasCount = Math.round(lerp(2, state.particlesGas.length, state.eqState));
+            sCtx.fillStyle = '#334155';
+            for (let i = 0; i < gasCount; i++) {
+              const p = state.particlesGas[i];
+              const px = barrelX + 7 + p.x * (barrelW - 14);
+              const py = pistonBottom + 5 + p.y * (gasH - 10);
+              sCtx.beginPath();
+              sCtx.arc(px, py, 2.7, 0, Math.PI * 2);
+              sCtx.fill();
+            }
+          }
+
+          // Dissolved particles in 2 mL liquid
+          const liqRatio = lerp(1.0, 0.2, state.eqState);
+          for (let i = 0; i < state.particlesLiq.length; i++) {
+            if ((i % 10) / 10 > liqRatio) continue;
+            const p = state.particlesLiq[i];
+            const px = barrelX + 7 + p.x * (barrelW - 14);
+            const py = liqTop + 5 + p.y * (liqH - 10);
+            sCtx.fillStyle = p.type === 'h' ? '#ffffff' : '#1e293b';
+            sCtx.beginPath();
+            sCtx.arc(px, py, p.type === 'h' ? 2.4 : 2.6, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+        }
+
+        // 6. Rising CO2 bubbles
+        sCtx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        sCtx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+        sCtx.lineWidth = 1.2;
+        for (const b of state.bubbles) {
+          const bx = barrelX + 8 + b.x * (barrelW - 16);
+          const by = liqTop + b.y * liqH;
+          sCtx.beginPath();
+          sCtx.arc(bx, by, b.r, 0, Math.PI * 2);
+          sCtx.fill();
+          sCtx.stroke();
+        }
+
+        // 7. Dissolving CO2 molecules diving into liquid
+        if (gasH > 8) {
+          sCtx.fillStyle = '#0f172a';
+          for (const d of state.dissolving) {
+            const dx = barrelX + 8 + d.x * (barrelW - 16);
+            const dy = pistonBottom + 4 + d.y * (gasH - 6);
+            sCtx.beginPath();
+            sCtx.arc(dx, dy, d.r, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+        }
+
+        // 8. Rubber piston
+        sCtx.fillStyle = '#1e293b';
+        sCtx.beginPath();
+        sCtx.roundRect(barrelX + 2, pistonTop, barrelW - 4, pistonH, 3);
+        sCtx.fill();
+        sCtx.strokeStyle = '#475569';
+        sCtx.lineWidth = 1.4;
+        sCtx.beginPath();
+        sCtx.moveTo(barrelX + 4, pistonTop + 5);
+        sCtx.lineTo(barrelX + barrelW - 4, pistonTop + 5);
+        sCtx.moveTo(barrelX + 4, pistonTop + 11);
+        sCtx.lineTo(barrelX + barrelW - 4, pistonTop + 11);
+        sCtx.stroke();
+
+        // 9. Plunger rod & draggable blue handle (above piston)
+        const rodTop = Math.max(22, pistonTop - 86);
+        const rodH = pistonTop - rodTop;
+        sCtx.fillStyle = '#cbd5e1';
+        sCtx.strokeStyle = '#64748b';
+        sCtx.lineWidth = 1.4;
+        sCtx.fillRect(cx - 8, rodTop, 16, rodH);
+        sCtx.strokeRect(cx - 8, rodTop, 16, rodH);
+
+        // Nail stopper visual when pulled near 20 mL (just like the video!)
+        if (state.currentPull > 0.85) {
+          const nailY = barrelTop - 10;
+          sCtx.strokeStyle = '#475569';
+          sCtx.lineWidth = 3.5;
+          sCtx.beginPath();
+          sCtx.moveTo(cx - 26, nailY);
+          sCtx.lineTo(cx + 26, nailY);
+          sCtx.stroke();
+          // Nail head
+          sCtx.fillStyle = '#334155';
+          sCtx.fillRect(cx + 24, nailY - 5, 4, 10);
+        }
+
+        // Blue thumb handle
+        sCtx.fillStyle = state.isDragging ? '#1d4ed8' : '#2563eb';
+        sCtx.beginPath();
+        sCtx.roundRect(cx - barrelW * 0.44, rodTop - 14, barrelW * 0.88, 16, 7);
+        sCtx.fill();
+        sCtx.fillStyle = 'rgba(255,255,255,0.6)';
+        sCtx.fillRect(cx - 14, rodTop - 8, 28, 3);
+
+        // 10. Barrel glass outline & top finger flanges
+        sCtx.strokeStyle = '#64748b';
+        sCtx.lineWidth = 2.2;
+        sCtx.beginPath();
+        sCtx.roundRect(barrelX, barrelTop, barrelW, barrelH, 5);
+        sCtx.stroke();
+
+        sCtx.fillStyle = '#e2e8f0';
+        sCtx.strokeStyle = '#64748b';
+        sCtx.lineWidth = 1.8;
+        sCtx.beginPath();
+        sCtx.roundRect(barrelX - 14, barrelTop - 4, barrelW + 28, 8, 4);
+        sCtx.fill();
+        sCtx.stroke();
+
+        // Graduation markings: 2, 5, 10, 15, 20 mL
+        sCtx.strokeStyle = '#334155';
+        sCtx.fillStyle = '#334155';
+        sCtx.font = 'bold 10px sans-serif';
+        sCtx.textAlign = 'left';
+        const marks = [
+          { ml: 2, y: liqTop },
+          { ml: 5, y: lerp(liqTop, barrelTop + 12, (5 - 2) / 18) },
+          { ml: 10, y: lerp(liqTop, barrelTop + 12, (10 - 2) / 18) },
+          { ml: 15, y: lerp(liqTop, barrelTop + 12, (15 - 2) / 18) },
+          { ml: 20, y: barrelTop + 12 }
+        ];
+        for (const m of marks) {
+          sCtx.lineWidth = 1.5;
+          sCtx.beginPath();
+          sCtx.moveTo(barrelX + barrelW - 12, m.y);
+          sCtx.lineTo(barrelX + barrelW, m.y);
+          sCtx.stroke();
+          sCtx.fillText(m.ml + '', barrelX + barrelW + 4, m.y + 3);
+        }
+
+        // Specular glass shine
+        sCtx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        sCtx.fillRect(barrelX + 6, barrelTop + 4, 8, barrelH - 8);
+
+        sCtx.restore();
+      }
+
+      /* ===== 8. DRAW LIVE REAL-TIME CHART ===== */
+      function drawChart() {
+        const w = chartCanvas.clientWidth;
+        const h = chartCanvas.clientHeight;
+        cCtx.clearRect(0, 0, w, h);
+
+        const padL = 32;
+        const padR = 12;
+        const padT = 14;
+        const padB = 24;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        cCtx.strokeStyle = '#e2e8f0';
+        cCtx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = padT + (i / 4) * plotH;
+          cCtx.beginPath();
+          cCtx.moveTo(padL, y);
+          cCtx.lineTo(w - padR, y);
+          cCtx.stroke();
+        }
+
+        cCtx.strokeStyle = '#94a3b8';
+        cCtx.lineWidth = 1.5;
+        cCtx.beginPath();
+        cCtx.moveTo(padL, padT);
+        cCtx.lineTo(padL, padT + plotH);
+        cCtx.lineTo(w - padR, padT + plotH);
+        cCtx.stroke();
+
+        cCtx.fillStyle = '#64748b';
+        cCtx.font = 'bold 11px sans-serif';
+        cCtx.textAlign = 'center';
+        cCtx.fillText('זמן ←', padL + plotW / 2, h - 6);
+
+        function plotLine(key, color, dashed) {
+          if (state.history.length < 2) return;
+          cCtx.strokeStyle = color;
+          cCtx.lineWidth = 2.5;
+          cCtx.setLineDash(dashed ? [5, 4] : []);
+          cCtx.beginPath();
+          for (let i = 0; i < state.history.length; i++) {
+            const x = padL + (i / (state.history.length - 1)) * plotW;
+            const y = padT + (1 - state.history[i][key]) * plotH;
+            if (i === 0) cCtx.moveTo(x, y);
+            else cCtx.lineTo(x, y);
+          }
+          cCtx.stroke();
+          cCtx.setLineDash([]);
+        }
+
+        plotLine('co2g', '#334155', false);
+        plotLine('h', '#e11d48', false);
+        plotLine('phNorm', '#eab308', true);
+      }
+
+      /* ===== 9. INTERACTION HANDLERS ===== */
+      function setVolumeTarget(volMl, activeBtnId) {
+        const clamped = Math.max(2, Math.min(20, volMl));
+        state.targetPull = (clamped - 2) / 18;
+        plungerSlider.value = clamped.toFixed(1);
+
+        presetButtons.forEach(btn => btn.classList.remove('active'));
+        if (activeBtnId) {
+          const el = document.getElementById(activeBtnId);
+          if (el) el.classList.add('active');
+        }
+
+        stageCards.forEach(c => c.classList.remove('active-stage'));
+        if (activeBtnId === 'presetBtn1') stageCards[0].classList.add('active-stage');
+        else if (activeBtnId === 'presetBtn2') stageCards[1].classList.add('active-stage');
+        else if (activeBtnId === 'presetBtn3') stageCards[2].classList.add('active-stage');
+      }
+
+      plungerSlider.addEventListener('input', function () {
+        setVolumeTarget(parseFloat(this.value), null);
+      });
+
+      shakeBtn.addEventListener('click', function () {
+        state.shakeTimer = 0.9;
+      });
+
+      particlesToggle.addEventListener('change', function () {
+        state.showParticles = this.checked;
+      });
+
+      presetButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const v = this.dataset.vol;
+          if (v === '2') setVolumeTarget(2, 'presetBtn1');
+          else if (v === '20') setVolumeTarget(20, 'presetBtn2');
+          else if (v === '2-back') setVolumeTarget(2, 'presetBtn3');
+        });
+      });
+
+      stageCards.forEach(card => {
+        function activate() {
+          const v = card.dataset.vol;
+          if (v === '2') setVolumeTarget(2, 'presetBtn1');
+          else if (v === '20') setVolumeTarget(20, 'presetBtn2');
+          else if (v === '2-back') setVolumeTarget(2, 'presetBtn3');
+          window.scrollTo({ top: document.querySelector('.workspace').offsetTop - 12, behavior: 'smooth' });
+        }
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate();
+          }
+        });
+      });
+
+      // Dragging plunger UP (dy < 0) pulls plunger out toward 20 mL
+      function getPointerY(e) {
+        if (e.touches && e.touches.length > 0) return e.touches[0].clientY;
+        return e.clientY;
+      }
+
+      function startDrag(e) {
+        state.isDragging = true;
+        state.dragStartY = getPointerY(e);
+        state.dragStartPull = state.targetPull;
+        syringeCanvas.classList.add('dragging');
+      }
+
+      function moveDrag(e) {
+        if (!state.isDragging) return;
+        if (e.cancelable) e.preventDefault();
+        const dy = getPointerY(e) - state.dragStartY;
+        const deltaPull = -dy / 145; // drag UP = pull plunger out
+        const nextPull = Math.max(0, Math.min(1, state.dragStartPull + deltaPull));
+        setVolumeTarget(2 + nextPull * 18, null);
+      }
+
+      function endDrag() {
+        if (!state.isDragging) return;
+        state.isDragging = false;
+        syringeCanvas.classList.remove('dragging');
+      }
+
+      syringeCanvas.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', moveDrag);
+      window.addEventListener('mouseup', endDrag);
+
+      syringeCanvas.addEventListener('touchstart', startDrag, { passive: false });
+      window.addEventListener('touchmove', moveDrag, { passive: false });
+      window.addEventListener('touchend', endDrag);
+
+      // YouTube Drawer Toggle
+      let ytLoaded = false;
+      toggleVideoBtn.addEventListener('click', function () {
+        const isOpen = videoDrawer.classList.toggle('open');
+        videoDrawer.setAttribute('aria-hidden', String(!isOpen));
+        toggleVideoBtn.textContent = isOpen ? 'הסתר סרטון' : 'הצג סרטון כאן בדף';
+        if (isOpen && !ytLoaded) {
+          ytIframe.src = 'https://www.youtube.com/embed/gUfhvbnBWs0';
+          ytLoaded = true;
+        }
+      });
+
+      /* ===== 10. ANIMATION LOOP ===== */
+      function animate(now) {
+        const dt = Math.min(0.05, (now - state.lastTime) / 1000);
+        state.lastTime = now;
+
+        updateSimulation(dt);
+        drawSyringe();
+        drawChart();
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resizeCanvases);
+      window.onload = function () {
+        initParticles();
+        initHistory();
+        resizeCanvases();
+        state.lastTime = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
